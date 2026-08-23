@@ -161,6 +161,8 @@ footer strong{color:var(--gold2)}
 .service-demo-sub{font-size:13px;color:#bfc5bd;margin-top:5px}
 .service-demo-badge{align-self:flex-start;margin-top:14px;padding:6px 10px;border-radius:999px;background:rgba(255,216,106,.08);border:1px solid rgba(255,216,106,.22);color:#ffd85c;font-size:12px;font-weight:800}
 
+
+.menu-design-sample{display:flex;justify-content:center;align-items:center;padding:10px;background:#111;border-radius:14px;cursor:zoom-in;overflow:auto}.menu-design-sample img{display:block;max-width:100%;width:auto;height:auto;max-height:75vh;object-fit:contain;border-radius:8px}.menuFullViewer{} 
 </style>
 </head>
 <body>
@@ -258,6 +260,7 @@ footer strong{color:var(--gold2)}
       <div class="card service-gallery-card" onclick="openServiceGallery('PVC ID Card','🪪')"><div class="icon">🪪</div><h3>PVC ID Card</h3><p>প্রফেশনাল মানের PVC ID Card ডিজাইন ও প্রিন্ট।</p><div class="sample-hint">View Samples →</div></div>
       <div class="card service-gallery-card" onclick="openServiceGallery('Graphic Design','🎨')"><div class="icon">🎨</div><h3>Graphic Design</h3><p>Logo, banner, card, social media design সহ বিভিন্ন গ্রাফিক সলিউশন।</p><div class="sample-hint">View Samples →</div></div>
       <div class="card service-gallery-card" onclick="openVisitingCards()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){openVisitingCards();}"><div class="icon">💳</div><h3>Visiting Card</h3><p>Professional visiting card design &amp; printing. Click to view sample designs.</p><div class="sample-hint">View Samples →</div></div>
+      <div class="card service-gallery-card" onclick="openMenuDesign()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){openMenuDesign();}"><div class="icon">🍽️</div><h3>Menu Design</h3><p>Restaurant, cafe ও food business-এর জন্য professional menu design.</p><div class="sample-hint">View Sample →</div></div>
       <div class="card service-gallery-card" onclick="openServiceGallery('Online Application','🌐')"><div class="icon">🌐</div><h3>Online Application</h3><p>বিভিন্ন অনলাইন আবেদন ও ডিজিটাল ফর্ম পূরণের সেবা।</p><div class="sample-hint">View Samples →</div></div>
       <div class="card service-gallery-card" onclick="openServiceGallery('Photocopy','📄')"><div class="icon">📄</div><h3>Photocopy</h3><p>দ্রুত ও পরিষ্কার photocopy সার্ভিস।</p><div class="sample-hint">View Samples →</div></div>
       <div class="card service-gallery-card" onclick="openServiceGallery('Lamination','✨')"><div class="icon">✨</div><h3>Lamination</h3><p>ডকুমেন্ট ও প্রয়োজনীয় কাগজপত্রের lamination।</p><div class="sample-hint">View Samples →</div></div>
@@ -339,6 +342,26 @@ footer strong{color:var(--gold2)}
   </div>
 </div>
 
+
+<!-- Menu Design Sample Gallery -->
+<div id="menuDesignGallery" class="gallery-modal" aria-hidden="true">
+  <div class="gallery-box" role="dialog" aria-modal="true" aria-labelledby="menuDesignTitle">
+    <div class="gallery-head">
+      <h2 id="menuDesignTitle">🍽️ Menu Design Sample</h2>
+      <button class="gallery-close" onclick="closeMenuDesign()" aria-label="Close">&times;</button>
+    </div>
+    <div class="menu-design-sample" onclick="showMenuFullImage()">
+      <img src="""+datauri+"" alt="TAJ Computer Menu Design Sample">
+    </div>
+    <div class="gallery-note">ছবির উপর ক্লিক করলে পুরো Menu Design বড় করে দেখা যাবে।</div>
+  </div>
+</div>
+
+<div id="menuFullViewer" class="full-viewer" onclick="closeMenuFullImage()">
+  <button class="full-close" onclick="event.stopPropagation();closeMenuFullImage()" aria-label="Close">&times;</button>
+  <img id="menuFullImage" src="""+datauri+"" alt="Full Menu Design Sample" onclick="event.stopPropagation()">
+</div>
+
 <div id="cardFullViewer" class="full-viewer" onclick="closeCardFullImage()">
   <button class="full-close" onclick="event.stopPropagation();closeCardFullImage()" aria-label="Close">&times;</button>
   <img id="cardFullImage" src="" alt="Full Visiting Card Sample" onclick="event.stopPropagation()">
@@ -353,7 +376,7 @@ footer strong{color:var(--gold2)}
 
 <script>
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeServiceGallery();closeVisitingCards();closeCardFullImage();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeServiceGallery();closeVisitingCards();closeCardFullImage();closeMenuDesign();closeMenuFullImage();}});
 
 function openServiceGallery(title, icon){
   const m=document.getElementById('serviceGallery');
@@ -374,6 +397,11 @@ function closeServiceGallery(){
   if(!document.getElementById('cardFullViewer').classList.contains('open')) document.body.style.overflow='';
 }
 
+
+function openMenuDesign(){const m=document.getElementById('menuDesignGallery');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeMenuDesign(){const m=document.getElementById('menuDesignGallery');m.classList.remove('open');m.setAttribute('aria-hidden','true');if(!document.getElementById('menuFullViewer').classList.contains('open')) document.body.style.overflow='';}
+function showMenuFullImage(){document.getElementById('menuFullViewer').classList.add('open');document.body.style.overflow='hidden';}
+function closeMenuFullImage(){document.getElementById('menuFullViewer').classList.remove('open');if(!document.getElementById('menuDesignGallery').classList.contains('open')) document.body.style.overflow='';}
 function openVisitingCards(){
   const m=document.getElementById('visitingCardGallery');
   m.classList.add('open');
